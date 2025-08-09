@@ -1,0 +1,73 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "backend (dev)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--prefix", "backend"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "host-angular",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "host-angular"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-angular-iframe",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-iframe"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-angular-mf (run:all)",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-mf"],
+      // "runtimeArgs": ["run", "run:all", "--prefix", "remote-angular-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-angular-nf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-nf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-react-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-react-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Start all microfrontends + backend",
+      "configurations": [
+        "backend (dev)",
+        "host-angular",
+        "remote-angular-iframe",
+        "remote-angular-mf (run:all)",
+        "remote-angular-nf",
+        "remote-react-mf"
+      ]
+    }
+  ]
+}
