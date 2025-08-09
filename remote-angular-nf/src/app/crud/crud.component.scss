@@ -1,0 +1,22 @@
+/* Simple, consistent CRUD nav */
+.crud-header { margin-bottom: 12px; }
+.crud-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.crud-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+  transition: all 140ms ease;
+}
+.crud-nav a:hover { background: rgba(37,99,235,0.08); color: var(--accent); transform: translateY(-1px); }
+.crud-nav a.active { background: linear-gradient(90deg, var(--accent) 0%, var(--accent-600) 100%); color: white; }
+.helper { margin-top: 6px; }
+.crud-content { margin-top: 16px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }

@@ -1,0 +1,13 @@
+<div class="shell-container">
+  <nav class="top-bar">
+    <ul class="app-list">
+      <li *ngFor="let item of availableApps; let i = index">
+        <a href="#" (click)="openApp(item); $event.preventDefault()" title="Open {{ item.name }}">{{ item.name }}</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main id="app-container" class="app-container">
+    <router-outlet></router-outlet>
+  </main>
+</div>

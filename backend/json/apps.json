@@ -1,0 +1,98 @@
+[
+  {
+    "id": "angular-nf",
+    "name": "Angular Native Federation",
+    "description": "",
+    "icon": {
+      "class": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Angular_full_color_logo.svg/2048px-Angular_full_color_logo.svg.png"
+    },
+    "embedMethod": "NativeFederation",
+    "routing": {
+      "path": "angular-nf"
+    },
+    "remote": {
+      "entry": "http://localhost:4201/remoteEntry.json",
+      "name": "remote-angular-nf",
+      "exposedModule": "./routes"
+    }
+  },
+  {
+    "id": "angular-mf",
+    "name": "Angular Module Federation",
+    "description": "",
+    "icon": {
+      "class": "fab fa-angular",
+      "url": null
+    },
+    "embedMethod": "ModuleFederation",
+    "routing": {
+      "path": "angular-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4202/remoteEntry.js",
+      "name": "remote-angular-mf",
+      "exposedModule": "Component",
+      "entryType": "esm"
+    }
+  },
+  {
+    "id": "react-mf",
+    "name": "React - Module Federation",
+    "description": "Wrapped React 17 App via Web Components",
+    "icon": {
+      "class": "fab fa-react",
+      "url": null
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "react-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4204/remoteEntry.js",
+      "name": "react",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "react-element"
+    }
+  },
+  {
+    "id": "svelte",
+    "name": "Svelte App",
+    "description": "Wrapped Svelte App via Web Components",
+    "icon": {
+      "class": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Svelte_logo_by_gengns.svg/1200px-Svelte_logo_by_gengns.svg.png"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "svelte"
+    },
+    "remote": {
+      "entry": "https://kind-grass-08faefd03.4.azurestaticapps.net/remoteEntry.json",
+      "name": "svelte-mfe",
+      "exposedModule": "./web-components"
+    },
+    "wrapper": {
+      "kind": "native",
+      "elementName": "svelte-mfe"
+    }
+  },
+  {
+    "id": "iframe-app",
+    "name": "An Iframe App",
+    "description": "Iframe example",
+    "icon": {
+      "url": "https://angular.dev/assets/images/press-kit/angular_icon_gradient.gif"
+    },
+    "embedMethod": "Iframe",
+    "routing": {
+      "path": "iframe-app"
+    },
+    "remote": {
+      "baseUrl": "http://localhost:4203"
+    }
+  }
+]

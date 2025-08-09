@@ -1,0 +1,111 @@
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1e40af;
+  --border: #e6e9ef;
+  --shadow: 0 8px 20px rgba(19, 24, 38, 0.06);
+  --radius: 8px;
+  --max-width: 900px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body, :host {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, var(--bg) 0%, #eef2f8 100%);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  margin: 18px 0;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Page container */
+main, .container, :host {
+  display: block;
+  padding: 20px;
+}
+.container {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  max-width: var(--max-width);
+  margin: 12px auto;
+}
+
+/* Pills / Labels */
+.mf, .nf {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+.mf { background: linear-gradient(90deg, var(--accent) 0%, var(--accent-600) 100%); }
+.nf { background: #6b7280; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(37,99,235,0.12);
+}
+
+/* Table / CRUD */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  background: transparent;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Small helpers */
+.text-muted { color: var(--muted); font-weight: 500; }
+.small { font-size: 13px; color: var(--muted); }
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .container { padding: 14px; margin: 10px; }
+  header h1 { font-size: 1.25rem; }
+  table { font-size: 14px; }
+}

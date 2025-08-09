@@ -1,0 +1,28 @@
+<div class="error-container">
+	<div class="error-card">
+	  <div class="error-icon">
+		<i class="fas fa-exclamation-triangle"></i>
+	  </div>
+	  <h1>Application Error</h1>
+	  <p>{{ errorMessage }}</p>
+	  <div class="error-actions">
+		<button class="btn primary-btn" (click)="retry()">
+		  <i class="fas fa-sync-alt"></i> Retry
+		</button>
+		<button class="btn secondary-btn" (click)="goHome()">
+		  <i class="fas fa-home"></i> Go to Home
+		</button>
+	  </div>
+
+	  @if (showDetails) {
+		<div class="error-details">
+			<h3>Technical Details</h3>
+			<pre>{{ errorDetails }}</pre>
+		</div>
+	  }
+
+	  <a href="#" class="toggle-details" (click)="$event.preventDefault(); toggleDetails()">
+		{{ showDetails ? 'Hide' : 'Show' }} Technical Details
+	  </a>
+	</div>
+</div>

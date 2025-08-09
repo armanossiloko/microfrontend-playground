@@ -1,0 +1,197 @@
+:root{
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-600: #1e40af;
+  --border: #e6e9ef;
+  --shadow: 0 8px 20px rgba(19, 24, 38, 0.06);
+  --radius: 8px;
+  --gap: 12px;
+  --max-width: 1200px;
+  --header-height: 64px;
+  /* Alias for components that referenced an older var name */
+  --top-bar-height: var(--header-height);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+
+html, body, app-root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, var(--bg) 0%, #eef2f8 100%);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  font-size: 14px;
+}
+
+/* Shell layout */
+.shell-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top bar */
+.top-bar {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  padding: 0 20px;
+  z-index: 20;
+}
+
+/* Constrain content */
+.top-bar .app-list {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* App list items as pills */
+.top-bar .app-list li {
+  margin: 0;
+}
+
+/* App link styling */
+.top-bar .app-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 160ms cubic-bezier(.2,.9,.2,1);
+  cursor: pointer;
+}
+
+/* Hover / focus */
+.top-bar .app-list a:hover,
+.top-bar .app-list a:focus {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(37, 99, 235, 0.12);
+  color: var(--accent);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Selected/active look (use class 'active' if set by component) */
+.top-bar .app-list a.active {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-600) 100%);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(37,99,235,0.18);
+}
+
+/* Main app area */
+.app-container {
+  flex: 1 1 auto;
+  width: 100%;
+  display: block;
+  padding: 28px 20px;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+/* Iframe wrapper common styles (if microfrontends use iframe) */
+iframe {
+  width: 100%;
+  height: 70vh;
+  border: 0;
+  border-radius: 6px;
+}
+
+/* Utility */
+.container-row {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .top-bar {
+    padding: 0 12px;
+  }
+  .top-bar .app-list {
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+  }
+  .top-bar .app-list a {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .app-container {
+    padding: 16px;
+  }
+}
+
+/* Small additions: nice-looking labels & buttons used by wrappers */
+.mf, .nf {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  vertical-align: middle;
+}
+.mf {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-600) 100%);
+}
+.nf {
+  background: #6b7280;
+}
+
+/* Generic small header tweaks for microfrontends */
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+/* Simple button-like link */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border: 0;
+  font-weight: 600;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.btn.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(37,99,235,0.12);
+}
+
+/* Small helpers */
+.text-muted { color: var(--muted); font-weight: 500; }
+.small { font-size: 13px; color: var(--muted); }

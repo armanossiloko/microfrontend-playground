@@ -1,0 +1,70 @@
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - var(--top-bar-height) - 40px);
+  padding: 20px;
+}
+
+.error-card {
+  background-color: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 3rem;
+  color: #e53935;
+  margin-bottom: 20px;
+}
+
+h1 { margin-bottom: 16px; color: #0f172a; }
+p { margin-bottom: 24px; color: var(--muted); }
+
+.error-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.btn i { margin-right: 8px; }
+
+.primary-btn { background: var(--accent); color: #fff; }
+.primary-btn:hover { box-shadow: 0 6px 14px rgba(37,99,235,0.18); transform: translateY(-1px); }
+
+.secondary-btn { background: transparent; border: 1px solid rgba(37,99,235,0.12); color: var(--accent); }
+.secondary-btn:hover { background: rgba(37,99,235,0.08); }
+
+.error-details {
+  background-color: #f9fafb;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.error-details h3 { margin: 0 0 8px; font-size: 1rem; }
+.error-details pre {
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.toggle-details { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.toggle-details:hover { text-decoration: underline; }
