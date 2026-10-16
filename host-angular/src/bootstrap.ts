@@ -17,11 +17,14 @@ async function transformToRoute(app: MicrofrontendAppDTO): Promise<Route>{
   try {
     switch (app.embedMethod) {
       case RemoteEmbedMethod.Iframe:
+        // Consume nested segments so /apps/iframe-app/about stays on this shell
+        // and can be forwarded into the iframe remote's own router.
         return {
-          path: app.routing.path,
+          matcher: startsWith(app.routing.path),
           component: IframeWrapperComponent,
           data: {
-            src: app.remote?.baseUrl
+            src: app.remote?.baseUrl,
+            appPath: app.routing.path,
           }
         };
       case RemoteEmbedMethod.ModuleFederation:

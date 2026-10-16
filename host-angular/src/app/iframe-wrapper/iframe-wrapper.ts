@@ -1,7 +1,8 @@
-import { Component, OnInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { Subscription, filter } from 'rxjs';
 
 @Component({
   selector: 'app-iframe-wrapper',
@@ -38,24 +39,53 @@ import { ActivatedRoute } from '@angular/router';
   ],
   imports: [CommonModule],
 })
-export class IframeWrapperComponent implements OnInit {
+export class IframeWrapperComponent implements OnInit, OnDestroy {
   @ViewChild('iframeElement') iframeElement!: ElementRef<HTMLIFrameElement>;
   safeSrc: SafeResourceUrl | null = null;
 
+  private baseUrl = '';
+  private appPath = '';
+  private routerSub?: Subscription;
+
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
     private sanitizer: DomSanitizer,
-  ) {
-  }
+  ) {}
 
   ngOnInit(): void {
-    const rawSrc = this.route.snapshot.data['src'];
-    if (rawSrc) {
-      const url = new URL(rawSrc, window.location.origin);
-      this.safeSrc = this.sanitizer.bypassSecurityTrustResourceUrl(
-        url.toString()
-      );
-    }
+    this.baseUrl = (this.route.snapshot.data['src'] as string) || '';
+    this.appPath = (this.route.snapshot.data['appPath'] as string) || '';
+    this.updateIframeSrc();
+
+    this.routerSub = this.router.events
+      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
+      .subscribe(() => this.updateIframeSrc());
   }
 
+  ngOnDestroy(): void {
+    this.routerSub?.unsubscribe();
+  }
+
+  private updateIframeSrc(): void {
+    if (!this.baseUrl) {
+      return;
+    }
+
+    const hostPrefix = `/apps/${this.appPath}`;
+    let childPath = '/';
+
+    if (this.router.url === hostPrefix || this.router.url.startsWith(`${hostPrefix}/`)) {
+      childPath = this.router.url.slice(hostPrefix.length) || '/';
+    }
+
+    // Drop query/hash from host when mapping into the iframe remote.
+    childPath = childPath.split('?')[0].split('#')[0] || '/';
+    if (!childPath.startsWith('/')) {
+      childPath = `/${childPath}`;
+    }
+
+    const url = new URL(childPath, this.baseUrl.endsWith('/') ? this.baseUrl : `${this.baseUrl}/`);
+    this.safeSrc = this.sanitizer.bypassSecurityTrustResourceUrl(url.toString());
+  }
 }
