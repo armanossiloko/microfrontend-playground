@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
     <section class="home">
       <div class="card">
         <h1 class="title">Welcome</h1>
-        <p class="subtitle">Select an application from the top bar to load a microfrontend.</p>
+        <p class="subtitle">Select an application from the navigation to load a microfrontend.</p>
       </div>
       <router-outlet></router-outlet>
     </section>

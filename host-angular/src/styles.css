@@ -40,6 +40,11 @@ body {
   min-height: 100vh;
 }
 
+.shell-container--nav-vertical {
+  flex-direction: row;
+  align-items: stretch;
+}
+
 /* Top bar */
 .top-bar {
   height: var(--header-height);
@@ -50,6 +55,7 @@ body {
   box-shadow: var(--shadow);
   padding: 0 20px;
   z-index: 20;
+  flex-shrink: 0;
 }
 
 /* Constrain content */
@@ -60,11 +66,15 @@ body {
   margin: 0;
   padding: 0;
   align-items: center;
+  flex-wrap: nowrap;
+  min-width: 0;
+  width: 100%;
 }
 
 /* App list items as pills */
 .top-bar .app-list li {
   margin: 0;
+  flex: 0 0 auto;
 }
 
 /* App link styling */
@@ -81,6 +91,7 @@ body {
   border: 1px solid transparent;
   transition: all 160ms cubic-bezier(.2,.9,.2,1);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 /* Hover / focus */
@@ -99,6 +110,45 @@ body {
   color: white;
   border-color: transparent;
   box-shadow: 0 6px 14px rgba(37,99,235,0.18);
+}
+
+/* Vertical sidebar when horizontal nav does not fit */
+.shell-container--nav-vertical .top-bar {
+  width: min(260px, 42vw);
+  height: auto;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 16px 12px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+.shell-container--nav-vertical .top-bar .app-list {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+}
+
+.shell-container--nav-vertical .top-bar .app-list a {
+  width: 100%;
+  border-radius: 8px;
+  justify-content: flex-start;
+}
+
+.shell-container--nav-vertical .top-bar .app-list a:hover,
+.shell-container--nav-vertical .top-bar .app-list a:focus {
+  transform: none;
+}
+
+.shell-container--nav-vertical .app-container {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
 }
 
 /* Main app area */
@@ -131,15 +181,13 @@ iframe {
   .top-bar {
     padding: 0 12px;
   }
-  .top-bar .app-list {
-    gap: 6px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-  }
   .top-bar .app-list a {
     padding: 6px 10px;
     font-size: 13px;
+  }
+  .shell-container--nav-vertical .top-bar {
+    width: min(220px, 48vw);
+    padding: 12px 10px;
   }
   .app-container {
     padding: 16px;
