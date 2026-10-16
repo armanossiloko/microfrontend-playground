@@ -39,7 +39,7 @@
   {
     "id": "react-mf",
     "name": "React - Module Federation",
-    "description": "Wrapped React 17 App via Web Components",
+    "description": "Wrapped React 18 App via Web Components",
     "icon": {
       "class": "fab fa-react",
       "url": null
@@ -59,8 +59,30 @@
     }
   },
   {
-    "id": "svelte",
-    "name": "Svelte App",
+    "id": "vue-mf",
+    "name": "Vue - Module Federation",
+    "description": "Wrapped Vue 3 App via Web Components",
+    "icon": {
+      "class": "fab fa-vuejs",
+      "url": null
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "vue-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4205/remoteEntry.js",
+      "name": "vue",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "vue-element"
+    }
+  },
+  {
+    "id": "svelte-mf",
+    "name": "Svelte - Module Federation",
     "description": "Wrapped Svelte App via Web Components",
     "icon": {
       "class": null,
@@ -68,16 +90,149 @@
     },
     "embedMethod": "Wrapper",
     "routing": {
-      "path": "svelte"
+      "path": "svelte-mf"
     },
     "remote": {
-      "entry": "https://kind-grass-08faefd03.4.azurestaticapps.net/remoteEntry.json",
-      "name": "svelte-mfe",
-      "exposedModule": "./web-components"
+      "entry": "http://localhost:4206/remoteEntry.js",
+      "name": "svelte",
+      "exposedModule": "web-components"
     },
     "wrapper": {
-      "kind": "native",
-      "elementName": "svelte-mfe"
+      "kind": "module",
+      "elementName": "svelte-element"
+    }
+  },
+  {
+    "id": "lit-mf",
+    "name": "Lit - Module Federation",
+    "description": "Native web component remote via Module Federation",
+    "icon": {
+      "class": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Lit_Logo.svg/2048px-Lit_Logo.svg.png"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "lit-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4207/remoteEntry.js",
+      "name": "lit",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "lit-mfe"
+    }
+  },
+  {
+    "id": "solid-mf",
+    "name": "Solid - Module Federation",
+    "description": "Wrapped SolidJS App via Web Components",
+    "icon": {
+      "class": null,
+      "url": "https://www.solidjs.com/img/logo/without-wordmark/logo.svg"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "solid-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4208/remoteEntry.js",
+      "name": "solid",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "solid-element"
+    }
+  },
+  {
+    "id": "vanilla-mf",
+    "name": "Vanilla JS - Module Federation",
+    "description": "Framework-free custom element via Module Federation",
+    "icon": {
+      "class": null,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "vanilla-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4209/remoteEntry.js",
+      "name": "vanilla",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "vanilla-mfe"
+    }
+  },
+  {
+    "id": "preact-mf",
+    "name": "Preact - Module Federation",
+    "description": "Wrapped Preact App via Web Components",
+    "icon": {
+      "class": null,
+      "url": "https://preactjs.com/assets/branding/symbol.svg"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "preact-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4210/remoteEntry.js",
+      "name": "preact",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "preact-element"
+    }
+  },
+  {
+    "id": "stencil-mf",
+    "name": "Stencil - Module Federation",
+    "description": "Stencil web component remote via Module Federation",
+    "icon": {
+      "class": null,
+      "url": "https://stenciljs.com/assets/img/logo.png"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "stencil-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4211/remoteEntry.js",
+      "name": "stencil",
+      "exposedModule": "web-components"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "stencil-mfe"
+    }
+  },
+  {
+    "id": "qwik-mf",
+    "name": "Qwik - Module Federation",
+    "description": "Wrapped Qwik CSR App via Web Components",
+    "icon": {
+      "class": null,
+      "url": "https://qwik.dev/logos/qwik-logo.svg"
+    },
+    "embedMethod": "Wrapper",
+    "routing": {
+      "path": "qwik-mf"
+    },
+    "remote": {
+      "entry": "http://localhost:4212/assets/remoteEntry.js",
+      "name": "qwik",
+      "exposedModule": "web-components",
+      "entryType": "module"
+    },
+    "wrapper": {
+      "kind": "module",
+      "elementName": "qwik-element"
     }
   },
   {

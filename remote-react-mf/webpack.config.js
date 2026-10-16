@@ -57,7 +57,9 @@ module.exports = options => {
     ],
     devServer: {
       port: 4204,
-      historyApiFallback: true
+      host: '0.0.0.0',
+      historyApiFallback: true,
+      headers: { 'Access-Control-Allow-Origin': '*' },
     }
   }
 }

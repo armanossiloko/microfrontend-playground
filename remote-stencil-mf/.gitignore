@@ -1,0 +1,9 @@
+node_modules/
+dist/
+loader/
+www/
+.stencil/
+src/components.d.ts
+.DS_Store
+*.log
+src/components/components.d.ts

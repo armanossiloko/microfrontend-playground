@@ -17,9 +17,13 @@ const MODULE_FEDERATION = 'ModuleFederation';
   const { fetchApps } = await import('@shared/fetch-apps.util');
   const apps = await fetchApps();
   
-  // Filter apps without importing RemoteEmbedMethod
+  // Module Federation remotes + web-component wrappers (kind: module).
+  // Native Federation wrappers use a different runtime and are skipped here.
   const moduleFederatedApps: Remote[] = apps
-    .filter(app => app.embedMethod === MODULE_FEDERATION || (app.wrapper !== undefined && app.wrapper !== null))
+    .filter(app =>
+      app.embedMethod === MODULE_FEDERATION ||
+      app.wrapper?.kind === 'module'
+    )
     .map(app => ({
       name: app.remote?.name,
       entry: app.remote?.entry,

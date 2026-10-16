@@ -1,0 +1,23 @@
+{
+  "name": "remote-stencil-mf",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:stencil": "stencil build",
+    "start": "stencil build && npx concurrently -k \"stencil build --watch\" \"webpack serve --mode=development --devtool=source-map\"",
+    "build": "stencil build && webpack --mode=production"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@stencil/core": "^4.27.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.0"
+  }
+}
