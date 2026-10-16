@@ -1,0 +1,27 @@
+{
+  "name": "microfrontend-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Angular host with multi-framework microfrontends",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix host-angular && npm install --prefix remote-angular-nf && npm install --prefix remote-angular-mf && npm install --prefix remote-angular-iframe && npm install --prefix remote-react-mf && npm install --prefix remote-vue-mf && npm install --prefix remote-svelte-mf && npm install --prefix remote-lit-mf && npm install --prefix remote-solid-mf && npm install --prefix remote-vanilla-mf && npm install --prefix remote-preact-mf && npm install --prefix remote-stencil-mf && npm install --prefix remote-qwik-mf",
+    "start:backend": "npm run start --prefix backend",
+    "start:host": "npm run start --prefix host-angular",
+    "start:angular-nf": "npm run start --prefix remote-angular-nf",
+    "start:angular-mf": "npm run start --prefix remote-angular-mf",
+    "start:iframe": "npm run start --prefix remote-angular-iframe",
+    "start:react": "npm run start --prefix remote-react-mf",
+    "start:vue": "npm run start --prefix remote-vue-mf",
+    "start:svelte": "npm run start --prefix remote-svelte-mf",
+    "start:lit": "npm run start --prefix remote-lit-mf",
+    "start:solid": "npm run start --prefix remote-solid-mf",
+    "start:vanilla": "npm run start --prefix remote-vanilla-mf",
+    "start:preact": "npm run start --prefix remote-preact-mf",
+    "start:stencil": "npm run start --prefix remote-stencil-mf",
+    "start:qwik": "npm run start --prefix remote-qwik-mf",
+    "start": "npx concurrently -k -n backend,host,nf,mf,iframe,react,vue,svelte,lit,solid,vanilla,preact,stencil,qwik -c blue,magenta,cyan,green,yellow,red,white,gray,brightGreen,brightBlue,brightCyan,brightMagenta,brightYellow,brightWhite \"npm:start:backend\" \"npm:start:host\" \"npm:start:angular-nf\" \"npm:start:angular-mf\" \"npm:start:iframe\" \"npm:start:react\" \"npm:start:vue\" \"npm:start:svelte\" \"npm:start:lit\" \"npm:start:solid\" \"npm:start:vanilla\" \"npm:start:preact\" \"npm:start:stencil\" \"npm:start:qwik\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

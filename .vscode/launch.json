@@ -4,9 +4,9 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "backend (dev)",
+      "name": "backend",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--prefix", "backend"],
+      "runtimeArgs": ["run", "start", "--prefix", "backend"],
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}"
     },
@@ -22,28 +22,27 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "remote-angular-iframe",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-iframe"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}"
-    },
-    {
-      "type": "node",
-      "request": "launch",
-      "name": "remote-angular-mf (run:all)",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-mf"],
-      // "runtimeArgs": ["run", "run:all", "--prefix", "remote-angular-mf"],
-      "console": "integratedTerminal",
-      "cwd": "${workspaceFolder}"
-    },
-    {
-      "type": "node",
-      "request": "launch",
       "name": "remote-angular-nf",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--prefix", "remote-angular-nf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-angular-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-angular-iframe",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-angular-iframe"],
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}"
     },
@@ -55,19 +54,100 @@
       "runtimeArgs": ["run", "start", "--prefix", "remote-react-mf"],
       "console": "integratedTerminal",
       "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-vue-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-vue-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-svelte-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-svelte-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-lit-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-lit-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-solid-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-solid-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-vanilla-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-vanilla-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-preact-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-preact-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-stencil-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-stencil-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "remote-qwik-mf",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--prefix", "remote-qwik-mf"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
     }
   ],
   "compounds": [
     {
-      "name": "Start all microfrontends + backend",
+      "name": "Start all",
       "configurations": [
-        "backend (dev)",
+        "backend",
         "host-angular",
-        "remote-angular-iframe",
-        "remote-angular-mf (run:all)",
         "remote-angular-nf",
-        "remote-react-mf"
-      ]
+        "remote-angular-mf",
+        "remote-angular-iframe",
+        "remote-react-mf",
+        "remote-vue-mf",
+        "remote-svelte-mf",
+        "remote-lit-mf",
+        "remote-solid-mf",
+        "remote-vanilla-mf",
+        "remote-preact-mf",
+        "remote-stencil-mf",
+        "remote-qwik-mf"
+      ],
+      "stopAll": true
     }
   ]
 }

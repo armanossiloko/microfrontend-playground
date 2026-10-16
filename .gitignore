@@ -45,7 +45,8 @@ ehthumbs.db
 desktop.ini
 
 # IDE / editors
-.vscode/
+.vscode/*
+!.vscode/launch.json
 .idea/
 *.suo
 *.ntvs*
